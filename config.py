@@ -1,29 +1,14 @@
 import os
 
-CHANNEL_ID = -69166566413820  # ← ID 
 MAX_BOT_TOKEN = os.getenv("MAX_BOT_TOKEN") or os.getenv("MAX_TOKEN") or os.getenv("BOT_TOKEN")
 BOT_TOKEN = os.getenv("MAX_BOT_TOKEN") or os.getenv("MAX_TOKEN") or os.getenv("BOT_TOKEN")
 
 # --- ССЫЛКИ ---
-CHANNEL_URL = "https://max.ru/id3015052568_gos"
 SITE_URL = "https://odush.ru"
 PRICE_URL = "https://odush.ru/platnye-uslugi/прейскурант/"
 APPEAL_URL = "https://pos.gosuslugi.ru/landing/"
 
 # --- ТЕКСТЫ ---
-TEXT_SUBSCRIBE = (
-    "Для того чтобы пользоваться разделами бота, необходимо подписаться на сообщество\n"
-    "ГКУ ДО АО «Областная спортивная школа» в MAX.\n\n"
-    "Для этого нажмите «Открыть канал» или перейдите по ссылке:\n"
-    f"{CHANNEL_URL}\n\n"
-    "Затем вернитесь в чат-бот и нажмите «Я подписан»."
-)
-
-TEXT_NOT_SUBSCRIBED = (
-    "К сожалению, не нашли Вас в списке подписчиков! "
-    "Для работы с ботом необходимо подписаться на сообщество ОСШ."
-)
-
 TEXT_WELCOME = (
     "Добро пожаловать в чат-бот ГКУ ДО АО «Областная спортивная школа»!\n\n"
     "Выберите нужную категорию:"
