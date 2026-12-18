@@ -1,16 +1,15 @@
 from config import (
-    TEXT_WELCOME, TEXT_NOT_SUBSCRIBED, TEXT_ABOUT, TEXT_ADDRESSES,
+    TEXT_WELCOME, TEXT_ABOUT, TEXT_ADDRESSES,
     TEXT_PAID_SERVICES, TEXT_FAQ_MENU, TEXT_FAQ_AGE, TEXT_FAQ_PROGRAMS,
     TEXT_FAQ_SPORTS, TEXT_FAQ_DIRECTIONS, TEXT_CONTACTS, TEXT_SPORTS_MENU,
-    SITE_URL,
+    SITE_URL, PRICE_URL,
 )
 from keyboards import (
-    main_menu_kb, back_to_menu_kb, subscribe_kb,
+    main_menu_kb, back_to_menu_kb,
     faq_kb, back_to_faq_kb,
     sports_menu_kb, back_to_sports_kb,
 )
 from maxbot.types import InlineKeyboardMarkup, InlineKeyboardButton
-from handlers.start import is_user_subscribed
 
 # Тексты по каждому виду спорта (выводятся по кнопкам)
 SPORTS_TEXTS = {
@@ -111,26 +110,9 @@ def register(dp, bot):
                 reply_markup=keyboard, format="markdown"
             )
 
-        # --- ПОДПИСКА ---
-        if payload == "check_sub":
-            if await is_user_subscribed(user_id):
-                await show(TEXT_WELCOME, main_menu_kb)
-            else:
-                await bot.send_message(
-                    user_id=user_id, text=TEXT_NOT_SUBSCRIBED,
-                    reply_markup=subscribe_kb
-                )
-            return
-
+        # --- НА ГЛАВНУЮ ---
         if payload == "back_to_menu":
             await show(TEXT_WELCOME, main_menu_kb)
-            return
-
-        if not await is_user_subscribed(user_id):
-            await bot.send_message(
-                user_id=user_id, text=TEXT_NOT_SUBSCRIBED,
-                reply_markup=subscribe_kb
-            )
             return
 
         # --- ОБ УЧРЕЖДЕНИИ ---
